@@ -1,0 +1,22 @@
+{
+  "name": "retinal-fundus-multitask-xai",
+  "version": "1.0.0",
+  "description": "Automated Health Condition Prediction from Retinal Fundus Image via Multi-Task Learning and Explainable AI",
+  "main": "app/server.js",
+  "scripts": {
+    "start": "node app/server.js",
+    "dev": "node app/server.js"
+  },
+  "keywords": [
+    "retinal-fundus",
+    "multi-task-learning",
+    "explainable-ai",
+    "grad-cam",
+    "deep-learning",
+    "medical-imaging",
+    "diabetic-retinopathy",
+    "glaucoma"
+  ],
+  "author": "Antigravity AI Health Research Team",
+  "license": "MIT"
+}

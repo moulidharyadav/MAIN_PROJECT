@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson Plan: Introduction to HTML</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #dbe3ee;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --radius: 12px;
+      --shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 24px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toolbar-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    button:hover {
+      background: var(--surface-alt);
+    }
+
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    button.primary:hover {
+      background: #1d4ed8;
+    }
+
+    button.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 28px auto 48px;
+      padding: 0 20px;
+    }
+
+    .lesson-sheet {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero {
+      padding: 32px;
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 1.9rem;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      margin: 0;
+      opacity: 0.92;
+      max-width: 72ch;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      padding: 20px 32px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .meta-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .meta-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .meta-value {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .content {
+      padding: 28px 32px 36px;
+      display: grid;
+      gap: 28px;
+    }
+
+    section h2 {
+      margin: 0 0 12px;
+      font-size: 1.2rem;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 2px solid var(--surface-alt);
+      padding-bottom: 6px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      background: var(--surface);
+    }
+
+    .box.soft-blue {
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+    }
+
+    .box.soft-green {
+      background: var(--success-soft);
+      border-color: #a7f3d0;
+    }
+
+    .box.soft-amber {
+      background: var(--warn-soft);
+      border-color: #fde68a;
+    }
+
+    .box h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+    }
+
+    ul, ol {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    li + li {
+      margin-top: 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      font-size: 0.93rem;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .time-pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+
+    .checklist {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .checklist label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .checklist input[type="checkbox"] {
+      margin-top: 4px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+    }
+
+    pre {
+      margin: 10px 0 0;
+      padding: 14px 16px;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+    }
+
+    [contenteditable="true"] {
+      outline: 2px dashed var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .edit-banner {
+      display: none;
+      margin-bottom: 16px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--warn-soft);
+      border: 1px solid #fde68a;
+      color: #92400e;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    body.editing .edit-banner {
+      display: block;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .toolbar,
+      .edit-banner {
+        display: none !important;
+      }
+      .container {
+        margin: 0;
+        padding: 0;
+        max-width: 100%;
+      }
+      .lesson-sheet {
+        border: none;
+        box-shadow: none;
+      }
+      .hero {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="toolbar-title">Interactive &amp; Print-Ready HTML Lesson Plan</div>
+    <div class="toolbar-actions">
+      <button type="button" id="toggleEditBtn">Enable Edit Mode</button>
+      <button type="button" id="resetChecklistBtn">Reset Checklist</button>
+      <button type="button" class="primary" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </div>
+
+  <main class="container">
+    <div class="edit-banner">
+      Edit mode is enabled. Click any heading, metadata field, objective, or table cell to customize this lesson plan for your class.
+    </div>
+
+    <article class="lesson-sheet">
+      <header class="hero">
+        <div class="badge-row">
+          <span class="badge editable">Web Development</span>
+          <span class="badge editable">Grade 8–12 / Beginner</span>
+          <span class="badge editable">60 Minutes</span>
+        </div>
+        <h1 class="editable">Introduction to HTML: Structuring Your First Web Page</h1>
+        <p class="editable">
+          Students learn how HTML elements, semantic tags, attributes, and document structure work together to build an accessible web page from scratch.
+        </p>
+      </header>
+
+      <section class="meta-grid" aria-label="Lesson Metadata">
+        <div class="meta-card">
+          <div class="meta-label">Instructor</div>
+          <div class="meta-value editable">Ms. / Mr. [Instructor Name]</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-label">Subject / Unit</div>
+          <div class="meta-value editable">Computer Science &bull; Web Basics</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-label">Date</div>
+          <div class="meta-value editable">December 5, 2026</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-label">Prerequisites</div>
+          <div class="meta-value editable">Basic file &amp; browser navigation</div>
+        </div>
+      </section>
+
+      <div class="content">
+        <section>
+          <h2>1. Learning Objectives &amp; Materials</h2>
+          <div class="two-col">
+            <div class="box soft-blue">
+              <h3>By the end of this lesson, students will be able to:</h3>
+              <ul class="editable">
+                <li>Explain the role of HTML in separating page structure from styling and behavior.</li>
+                <li>Write a valid HTML5 document skeleton (<code>&lt;!DOCTYPE html&gt;</code>, <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;body&gt;</code>).</li>
+                <li>Use headings, paragraphs, lists, links (<code>&lt;a&gt;</code>), and images (<code>&lt;img&gt;</code>) with appropriate attributes.</li>
+                <li>Organize content using semantic landmarks such as <code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, and <code>&lt;footer&gt;</code>.</li>
+              </ul>
+            </div>
+            <div class="box">
+              <h3>Materials &amp; Preparation</h3>
+              <ul class="checklist">
+                <li>
+                  <label><input type="checkbox" /> <span>Code editor (VS Code or online sandbox) on each workstation</span></label>
+                </li>
+                <li>
+                  <label><input type="checkbox" /> <span>Modern web browser (Chrome, Edge, or Firefox)</span></label>
+                </li>
+                <li>
+                  <label><input type="checkbox" /> <span>Starter image file or sample URL for the <code>&lt;img&gt;</code> exercise</span></label>
+                </li>
+                <li>
+                  <label><input type="checkbox" /> <span>Printed or digital HTML Tag Reference Sheet</span></label>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2>2. Lesson Timeline &amp; Pacing (60 Minutes)</h2>
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 110px;">Duration</th>
+                <th style="width: 180px;">Phase</th>
+                <th>Teacher &amp; Student Activities</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="time-pill">0–8 min</span></td>
+                <td><strong class="editable">Hook &amp; Warm-Up</strong></td>
+                <td class="editable">
+                  Open a live webpage, right-click &rarr; <em>View Page Source</em> / <em>Inspect</em>, and ask students what tags they recognize. Connect HTML tags to the "skeleton" of a webpage.
+                </td>
+              </tr>
+              <tr>
+                <td><span class="time-pill">8–22 min</span></td>
+                <td><strong class="editable">Direct Instruction</strong></td>
+                <td class="editable">
+                  Demonstrate opening/closing tags, nesting, attributes (<code>href</code>, <code>src</code>, <code>alt</code>), and the standard HTML5 boilerplate. Emphasize indentation and meaningful <code>alt</code> text.
+                </td>
+              </tr>
+              <tr>
+                <td><span class="time-pill">22–35 min</span></td>
+                <td><strong class="editable">Guided Practice</strong></td>
+                <td class="editable">
+                  Build an "About Me" page together step-by-step: add a page title, <code>&lt;h1&gt;</code> heading, short bio paragraph, unordered list of hobbies, and one external link.
+                </td>
+              </tr>
+              <tr>
+                <td><span class="time-pill">35–52 min</span></td>
+                <td><strong class="editable">Independent Lab</strong></td>
+                <td class="editable">
+                  Students create a mini "My Favorite Topic" page using semantic tags (<code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;footer&gt;</code>), an image with <code>alt</code> text, and two nested subheadings.
+                </td>
+              </tr>
+              <tr>
+                <td><span class="time-pill">52–60 min</span></td>
+                <td><strong class="editable">Wrap-Up &amp; Exit Ticket</strong></td>
+                <td class="editable">
+                  Pair-share pages in the browser. Complete a 3-question exit ticket identifying tag syntax errors and explaining why semantic HTML improves accessibility.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2>3. Starter Code Example (Demonstrate in Guided Practice)</h2>
+          <div class="box">
+            <p class="editable" style="margin-top: 0;">
+              Walk students through creating <code>index.html</code> and refreshing the browser after each addition:
+            </p>
+            <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;My First Web Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;Welcome to My Page&lt;/h1&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+    &lt;p&gt;Hello! I am learning how to structure websites with HTML.&lt;/p&gt;
+    &lt;h2&gt;Three Things I Enjoy&lt;/h2&gt;
+    &lt;ul&gt;
+      &lt;li&gt;Designing web pages&lt;/li&gt;
+      &lt;li&gt;Solving puzzles&lt;/li&gt;
+      &lt;li&gt;Reading science articles&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;p&gt;Learn more at &lt;a href="https://developer.mozilla.org/"&gt;MDN Web Docs&lt;/a&gt;.&lt;/p&gt;
+  &lt;/main&gt;
+
+  &lt;footer&gt;
+    &lt;small&gt;Created in Intro to Web Development&lt;/small&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+          </div>
+        </section>
+
+        <section>
+          <h2>4. Differentiation, Assessment &amp; Extension</h2>
+          <div class="two-col">
+            <div class="box soft-green">
+              <h3>Formative Assessment &amp; Rubric</h3>
+              <ul class="editable">
+                <li><strong>Structure:</strong> Includes valid <code>&lt;!DOCTYPE html&gt;</code>, <code>&lt;head&gt;</code>, and <code>&lt;body&gt;</code>.</li>
+                <li><strong>Content Elements:</strong> Uses at least 1 heading, 1 paragraph, 1 list, 1 link, and 1 image.</li>
+                <li><strong>Accessibility:</strong> Image includes descriptive <code>alt</code> text; headings follow logical order (<code>h1</code> &rarr; <code>h2</code>).</li>
+              </ul>
+            </div>
+            <div class="box soft-amber">
+              <h3>Supports &amp; Extensions</h3>
+              <ul class="editable">
+                <li><strong>Support:</strong> Provide a fill-in-the-blank starter file and pair students for syntax debugging (missing <code>&lt;/tag&gt;</code> or quotes).</li>
+                <li><strong>Extension:</strong> Challenge early finishers to add a <code>&lt;table&gt;</code> schedule or an internal anchor link (<code>#section-id</code>).</li>
+                <li><strong>Homework:</strong> Sketch a wireframe of a 3-section portfolio page to code in the next CSS lesson.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    const toggleEditBtn = document.getElementById("toggleEditBtn");
+    const resetChecklistBtn = document.getElementById("resetChecklistBtn");
+    const editableNodes = document.querySelectorAll(".editable");
+    const checkboxes = document.querySelectorAll('.checklist input[type="checkbox"]');
+    let isEditing = false;
+
+    toggleEditBtn.addEventListener("click", () => {
+      isEditing = !isEditing;
+      document.body.classList.toggle("editing", isEditing);
+      toggleEditBtn.classList.toggle("active", isEditing);
+      toggleEditBtn.textContent = isEditing ? "Disable Edit Mode" : "Enable Edit Mode";
+
+      editableNodes.forEach((node) => {
+        node.setAttribute("contenteditable", String(isEditing));
+      });
+    });
+
+    resetChecklistBtn.addEventListener("click", () => {
+      checkboxes.forEach((box) => {
+        box.checked = false;
+      });
+    });
+  </script>
+</body>
+</html>
